@@ -86,6 +86,7 @@ All in all, this was a fast and fun lab as from this point on I should be able t
 Date: 3/24/21
 
 In this lab I did some messing around with CentOS 8 (my ansible02 VM). The first thing I messed around with was the nmcli command/tool. This tool allows me to control aspects of the VM from the command line without entering into any files to do it myself. Mainly I only tampered with the IP address, changing my original address to a new one. This took me a little bit of time to figure out. First, I had to run this command:
+
     sudo nmcli connection modify ens192 ipv4.address 10.0.5.234/24
 Then I followed it up by using the cat command on /etc/sysconfig/network-scripts/ifcfg-ens192 to confirm if the IP in the file was changed. Once I confirmed the IP change, I had to run another command before restarting the network manager. That command is as follows:
 
