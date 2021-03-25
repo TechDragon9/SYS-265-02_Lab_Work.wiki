@@ -88,8 +88,10 @@ Date: 3/24/21
 In this lab I did some messing around with CentOS 8 (my ansible02 VM). The first thing I messed around with was the nmcli command/tool. This tool allows me to control aspects of the VM from the command line without entering into any files to do it myself. Mainly I only tampered with the IP address, changing my original address to a new one. This took me a little bit of time to figure out. First, I had to run this command:
     sudo nmcli connection modify ens192 ipv4.address 10.0.5.234/24
 Then I followed it up by using the cat command on /etc/sysconfig/network-scripts/ifcfg-ens192 to confirm if the IP in the file was changed. Once I confirmed the IP change, I had to run another command before restarting the network manager. That command is as follows:
+
     sudo nmcli connection down ens192
 The reason I turned to connection off before restarting NetworkManager was simple, because when I tried to restart NetworkManager before turning the connection off, nothing changed. So, in my own experience, the network connection needs to be turned off first. Once the systemctl restart NetworkManager command is done, using the ip addr command lets me see if the IP has changed. After I confirmed the IP was changed, I used the following command:
+
     sudo nmcli connection up ens192
 This starts the connection up again. From here, I had to update my DNS server to realize that ansible02-aaron was no longer at its old IP address. Simply go to the DNS records in the DNS server (mgmt01), right click ansible02, select properties, and update the IP accordingly (no need to make an entirely new record).
 
